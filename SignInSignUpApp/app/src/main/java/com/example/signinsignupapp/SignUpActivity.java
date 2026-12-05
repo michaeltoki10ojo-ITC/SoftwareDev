@@ -30,8 +30,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Handles registration, profile photo selection, validation,
- * Firebase Authentication, and profile storage.
+ * Handles registration, profile photo selection,
+ * Firebase Authentication, and Firestore profile storage.
  */
 public class SignUpActivity extends AppCompatActivity {
 
@@ -56,45 +56,69 @@ public class SignUpActivity extends AppCompatActivity {
     private ActivityResultLauncher<String> imagePickerLauncher;
 
     /**
-     * Creates the registration screen and initializes Firebase services.
+     * Creates the sign-up screen.
      *
-     * @param savedInstanceState previously saved Activity state
+     * @param savedInstanceState saved activity state
      */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_sign_up);
 
-        firebaseAuth = FirebaseAuth.getInstance();
-        database = FirebaseFirestore.getInstance();
+        setContentView(
+                R.layout.activity_sign_up
+        );
+
+        firebaseAuth =
+                FirebaseAuth.getInstance();
+
+        database =
+                FirebaseFirestore.getInstance();
 
         inputFirstName =
-                findViewById(R.id.inputFirstName);
+                findViewById(
+                        R.id.inputFirstName
+                );
 
         inputLastName =
-                findViewById(R.id.inputLastName);
+                findViewById(
+                        R.id.inputLastName
+                );
 
         inputEmail =
-                findViewById(R.id.inputEmail);
+                findViewById(
+                        R.id.inputEmail
+                );
 
         inputPassword =
-                findViewById(R.id.inputPassword);
+                findViewById(
+                        R.id.inputPassword
+                );
 
         inputConfirmPassword =
-                findViewById(R.id.inputConfirmPassword);
+                findViewById(
+                        R.id.inputConfirmPassword
+                );
 
         imageProfile =
-                findViewById(R.id.imageProfile);
+                findViewById(
+                        R.id.imageProfile
+                );
 
         buttonChoosePhoto =
-                findViewById(R.id.buttonChoosePhoto);
+                findViewById(
+                        R.id.buttonChoosePhoto
+                );
 
         buttonCreateAccount =
-                findViewById(R.id.buttonCreateAccount);
+                findViewById(
+                        R.id.buttonCreateAccount
+                );
 
         progressCreateAccount =
-                findViewById(R.id.progressCreateAccount);
+                findViewById(
+                        R.id.progressCreateAccount
+                );
 
         imagePickerLauncher =
                 registerForActivityResult(
@@ -102,22 +126,26 @@ public class SignUpActivity extends AppCompatActivity {
                         this::loadImage
                 );
 
-        buttonChoosePhoto.setOnClickListener(
-                view -> choosePhoto()
-        );
-
-        imageProfile.setOnClickListener(
-                view -> choosePhoto()
-        );
-
-        buttonCreateAccount.setOnClickListener(
-                view -> createAccount()
-        );
-
-        findViewById(R.id.textBackToSignIn)
+        buttonChoosePhoto
                 .setOnClickListener(
-                        view -> finish()
+                        view -> choosePhoto()
                 );
+
+        imageProfile
+                .setOnClickListener(
+                        view -> choosePhoto()
+                );
+
+        buttonCreateAccount
+                .setOnClickListener(
+                        view -> createAccount()
+                );
+
+        findViewById(
+                R.id.textBackToSignIn
+        ).setOnClickListener(
+                view -> finish()
+        );
     }
 
     /**
@@ -125,11 +153,13 @@ public class SignUpActivity extends AppCompatActivity {
      */
     private void choosePhoto() {
 
-        imagePickerLauncher.launch("image/*");
+        imagePickerLauncher.launch(
+                "image/*"
+        );
     }
 
     /**
-     * Loads the selected image and displays it in the profile preview.
+     * Loads and previews the selected profile image.
      *
      * @param uri selected image URI
      */
@@ -175,7 +205,7 @@ public class SignUpActivity extends AppCompatActivity {
     }
 
     /**
-     * Validates the registration form and creates a Firebase Authentication account.
+     * Validates the form and creates the Firebase account.
      */
     private void createAccount() {
 
@@ -217,9 +247,13 @@ public class SignUpActivity extends AppCompatActivity {
 
                         setLoading(false);
 
-                        showToast(
-                                R.string.account_failed
-                        );
+                        String message =
+                                task.getException() != null
+                                        ? task.getException()
+                                        .getMessage()
+                                        : "Unable to create account.";
+
+                        showToast(message);
 
                         return;
                     }
@@ -233,7 +267,7 @@ public class SignUpActivity extends AppCompatActivity {
                         setLoading(false);
 
                         showToast(
-                                R.string.account_failed
+                                "Unable to create account."
                         );
 
                         return;
@@ -249,14 +283,14 @@ public class SignUpActivity extends AppCompatActivity {
     }
 
     /**
-     * Validates every required registration field.
+     * Validates all required fields.
      *
      * @param firstName first name
      * @param lastName last name
-     * @param email email address
+     * @param email email
      * @param password password
-     * @param confirmPassword confirmation password
-     * @return true when all inputs are valid
+     * @param confirmPassword repeated password
+     * @return true when valid
      */
     private boolean validateForm(
             String firstName,
@@ -272,16 +306,19 @@ public class SignUpActivity extends AppCompatActivity {
                 || confirmPassword.isEmpty()) {
 
             showToast(
-                    R.string.fill_all_fields
+                    "Please fill in all fields."
             );
 
             return false;
         }
 
+        /*
+         * Profile image is required.
+         */
         if (selectedImage == null) {
 
             showToast(
-                    R.string.select_photo
+                    "Please select a profile photo."
             );
 
             return false;
@@ -292,7 +329,7 @@ public class SignUpActivity extends AppCompatActivity {
                 .matches()) {
 
             showToast(
-                    R.string.invalid_email
+                    "Please enter a valid email."
             );
 
             return false;
@@ -301,16 +338,17 @@ public class SignUpActivity extends AppCompatActivity {
         if (password.length() < 6) {
 
             showToast(
-                    R.string.password_short
+                    "Password must be at least 6 characters."
             );
 
             return false;
         }
 
-        if (!password.equals(confirmPassword)) {
+        if (!password.equals(
+                confirmPassword)) {
 
             showToast(
-                    R.string.password_mismatch
+                    "Passwords do not match."
             );
 
             return false;
@@ -320,13 +358,13 @@ public class SignUpActivity extends AppCompatActivity {
     }
 
     /**
-     * Encodes the profile image on a background thread,
-     * then saves the user's profile data to Firestore.
+     * Converts the profile image and saves all profile
+     * information into Firestore.
      *
-     * @param userId Firebase user ID
+     * @param userId Firebase Authentication UID
      * @param firstName first name
      * @param lastName last name
-     * @param email email address
+     * @param email email
      */
     private void saveProfile(
             String userId,
@@ -334,10 +372,16 @@ public class SignUpActivity extends AppCompatActivity {
             String lastName,
             String email) {
 
+        /*
+         * Image processing is performed in a background
+         * thread so it does not block the UI.
+         */
         new Thread(() -> {
 
             String encodedImage =
-                    encodeImage(selectedImage);
+                    encodeImage(
+                            selectedImage
+                    );
 
             runOnUiThread(() -> {
 
@@ -364,6 +408,10 @@ public class SignUpActivity extends AppCompatActivity {
                         email
                 );
 
+                /*
+                 * Profile image is stored directly
+                 * in Firestore as a Base64 string.
+                 */
                 profile.put(
                         "profileImage",
                         encodedImage
@@ -378,57 +426,76 @@ public class SignUpActivity extends AppCompatActivity {
                         .collection("users")
                         .document(userId)
                         .set(profile)
-                        .addOnSuccessListener(unused -> {
+                        .addOnSuccessListener(
+                                unused -> {
 
-                            setLoading(false);
+                                    setLoading(false);
 
-                            firebaseAuth.signOut();
-
-                            Toast.makeText(
-                                    SignUpActivity.this,
-                                    R.string.account_created,
-                                    Toast.LENGTH_LONG
-                            ).show();
-
-                            Intent intent =
-                                    new Intent(
+                                    /*
+                                     * Account and profile have
+                                     * both been successfully saved.
+                                     */
+                                    Toast.makeText(
                                             SignUpActivity.this,
-                                            SignInActivity.class
+                                            "Account and profile saved successfully!",
+                                            Toast.LENGTH_LONG
+                                    ).show();
+
+                                    /*
+                                     * Require the user to sign in
+                                     * after registering.
+                                     */
+                                    firebaseAuth.signOut();
+
+                                    Intent intent =
+                                            new Intent(
+                                                    SignUpActivity.this,
+                                                    SignInActivity.class
+                                            );
+
+                                    intent.putExtra(
+                                            "registered_email",
+                                            email
                                     );
 
-                            intent.putExtra(
-                                    "registered_email",
-                                    email
-                            );
+                                    intent.addFlags(
+                                            Intent.FLAG_ACTIVITY_CLEAR_TOP
+                                                    | Intent.FLAG_ACTIVITY_NEW_TASK
+                                                    | Intent.FLAG_ACTIVITY_CLEAR_TASK
+                                    );
 
-                            intent.addFlags(
-                                    Intent.FLAG_ACTIVITY_CLEAR_TOP
-                                            | Intent.FLAG_ACTIVITY_NEW_TASK
-                                            | Intent.FLAG_ACTIVITY_CLEAR_TASK
-                            );
+                                    startActivity(
+                                            intent
+                                    );
 
-                            startActivity(intent);
-                        })
-                        .addOnFailureListener(error -> {
+                                    finish();
+                                }
+                        )
+                        .addOnFailureListener(
+                                error -> {
 
-                            setLoading(false);
+                                    setLoading(false);
 
-                            showToast(
-                                    R.string.account_failed
-                            );
-                        });
+                                    showToast(
+                                            "Firestore error: "
+                                                    + error.getMessage()
+                                    );
+                                }
+                        );
             });
 
         }).start();
     }
 
     /**
-     * Resizes and converts the selected profile image to a Base64 JPEG string.
+     * Resizes, compresses, and converts a Bitmap
+     * into a Base64 string for Firestore.
      *
-     * @param bitmap original selected image
-     * @return Base64 encoded JPEG image
+     * @param bitmap selected profile photo
+     * @return Base64 encoded image
      */
-    private String encodeImage(Bitmap bitmap) {
+    private String encodeImage(
+            Bitmap bitmap) {
 
         int width = 200;
 
@@ -461,32 +528,37 @@ public class SignUpActivity extends AppCompatActivity {
     }
 
     /**
-     * Displays or hides the registration loading state.
+     * Enables and disables controls while registration
+     * is processing.
      *
-     * @param loading true while Firebase is processing
+     * @param loading true while loading
      */
-    private void setLoading(boolean loading) {
+    private void setLoading(
+            boolean loading) {
 
-        buttonCreateAccount.setEnabled(
-                !loading
-        );
+        buttonCreateAccount
+                .setEnabled(
+                        !loading
+                );
 
-        buttonChoosePhoto.setEnabled(
-                !loading
-        );
+        buttonChoosePhoto
+                .setEnabled(
+                        !loading
+                );
 
-        progressCreateAccount.setVisibility(
-                loading
-                        ? View.VISIBLE
-                        : View.GONE
-        );
+        progressCreateAccount
+                .setVisibility(
+                        loading
+                                ? View.VISIBLE
+                                : View.GONE
+                );
     }
 
     /**
-     * Reads and trims text from an input field.
+     * Gets trimmed text from an input field.
      *
      * @param input input field
-     * @return trimmed text
+     * @return input text
      */
     private String getText(
             TextInputEditText input) {
@@ -502,16 +574,17 @@ public class SignUpActivity extends AppCompatActivity {
     }
 
     /**
-     * Displays a Toast message.
+     * Shows a Toast message.
      *
-     * @param messageId string resource identifier
+     * @param message message to display
      */
-    private void showToast(int messageId) {
+    private void showToast(
+            String message) {
 
         Toast.makeText(
                 this,
-                messageId,
-                Toast.LENGTH_SHORT
+                message,
+                Toast.LENGTH_LONG
         ).show();
     }
 }
