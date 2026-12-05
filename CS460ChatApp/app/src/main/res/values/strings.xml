@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+
+    <string name="app_name">CS460 Chat</string>
+
+    <!-- Sign In -->
+    <string name="sign_in">Sign In</string>
+    <string name="welcome_back">Welcome Back</string>
+    <string name="sign_in_subtitle">Sign in to continue chatting.</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="dont_have_account">Don\'t have an account? Create one</string>
+
+    <!-- Sign Up -->
+    <string name="sign_up">Create Account</string>
+    <string name="create_account">Create Account</string>
+    <string name="create_account_subtitle">Create your profile to start chatting.</string>
+    <string name="first_name">First Name</string>
+    <string name="last_name">Last Name</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="choose_photo">Choose Profile Photo</string>
+    <string name="already_have_account">Already have an account? Sign in</string>
+
+    <!-- Main Screen -->
+    <string name="new_chat">New Chat</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="available_users">Available Users</string>
+
+    <!-- Users Screen -->
+    <string name="chat_partners">Chat Partners</string>
+    <string name="search_users">Search by name or email</string>
+    <string name="no_users">No matching users found.</string>
+
+    <!-- Chat Screen -->
+    <string name="type_message">Type a message...</string>
+    <string name="send">Send</string>
+    <string name="message">Message</string>
+
+    <!-- Messages -->
+    <string name="loading">Loading...</string>
+    <string name="error">Something went wrong.</string>
+    <string name="invalid_email">Please enter a valid email address.</string>
+    <string name="password_short">Password must be at least 6 characters.</string>
+    <string name="password_mismatch">Passwords do not match.</string>
+    <string name="fill_all_fields">Please fill in all fields.</string>
+    <string name="select_photo">Please choose a profile photo.</string>
+    <string name="account_created">Account created successfully.</string>
+    <string name="account_failed">Unable to create account.</string>
+    <string name="sign_in_failed">Unable to sign in.</string>
+    <string name="message_failed">Unable to send message.</string>
+
+</resources>

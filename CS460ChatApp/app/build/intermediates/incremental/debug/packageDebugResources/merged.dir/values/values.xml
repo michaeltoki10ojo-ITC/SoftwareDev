@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#FFF8F8FA</color>
+    <color name="black">#FF151515</color>
+    <color name="divider">#FFE2E2E7</color>
+    <color name="primary">#FFD83D68</color>
+    <color name="primary_dark">#FFB72E55</color>
+    <color name="primary_light">#FFFFE2EA</color>
+    <color name="received_bubble">#FFEDEDF2</color>
+    <color name="sent_bubble">#FFD83D68</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="text_secondary">#FF6B6B6B</color>
+    <color name="white">#FFFFFFFF</color>
+    <string name="account_created">Account created successfully.</string>
+    <string name="account_failed">Unable to create account.</string>
+    <string name="already_have_account">Already have an account? Sign in</string>
+    <string name="app_name">CS460 Chat</string>
+    <string name="available_users">Available Users</string>
+    <string name="chat_partners">Chat Partners</string>
+    <string name="choose_photo">Choose Profile Photo</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="create_account">Create Account</string>
+    <string name="create_account_subtitle">Create your profile to start chatting.</string>
+    <string name="dont_have_account">Don\'t have an account? Create one</string>
+    <string name="email">Email</string>
+    <string name="error">Something went wrong.</string>
+    <string name="fill_all_fields">Please fill in all fields.</string>
+    <string name="first_name">First Name</string>
+    <string name="gcm_defaultSenderId" translatable="false">614507979480</string>
+    <string name="google_api_key" translatable="false">AIzaSyB2HxbIJCaKwmIMex0PaK4G6JtpLw9NH1o</string>
+    <string name="google_app_id" translatable="false">1:614507979480:android:df7d21ae7078a5d64c6dad</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyB2HxbIJCaKwmIMex0PaK4G6JtpLw9NH1o</string>
+    <string name="google_storage_bucket" translatable="false">cs460chatapp.firebasestorage.app</string>
+    <string name="invalid_email">Please enter a valid email address.</string>
+    <string name="last_name">Last Name</string>
+    <string name="loading">Loading...</string>
+    <string name="message">Message</string>
+    <string name="message_failed">Unable to send message.</string>
+    <string name="new_chat">New Chat</string>
+    <string name="no_users">No matching users found.</string>
+    <string name="password">Password</string>
+    <string name="password_mismatch">Passwords do not match.</string>
+    <string name="password_short">Password must be at least 6 characters.</string>
+    <string name="project_id" translatable="false">cs460chatapp</string>
+    <string name="search_users">Search by name or email</string>
+    <string name="select_photo">Please choose a profile photo.</string>
+    <string name="send">Send</string>
+    <string name="sign_in">Sign In</string>
+    <string name="sign_in_failed">Unable to sign in.</string>
+    <string name="sign_in_subtitle">Sign in to continue chatting.</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="sign_up">Create Account</string>
+    <string name="type_message">Type a message...</string>
+    <string name="welcome_back">Welcome Back</string>
+    <style name="Base.Theme.CS460ChatApp" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorSecondary">@color/primary</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:statusBarColor">@color/primary_dark</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+    <style name="Theme.CS460ChatApp" parent="Base.Theme.CS460ChatApp"/>
+</resources>

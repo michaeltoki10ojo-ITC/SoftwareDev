@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "614507979480",
+    "project_id": "cs460chatapp",
+    "storage_bucket": "cs460chatapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:614507979480:android:df7d21ae7078a5d64c6dad",
+        "android_client_info": {
+          "package_name": "com.example.cs460chatapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB2HxbIJCaKwmIMex0PaK4G6JtpLw9NH1o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

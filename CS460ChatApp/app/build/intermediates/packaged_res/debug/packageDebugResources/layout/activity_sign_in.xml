@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@color/background">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="28dp" android:gravity="center_horizontal">
+        <ImageView android:layout_width="96dp" android:layout_height="96dp" android:layout_marginTop="48dp" android:src="@drawable/ic_chat_logo" android:contentDescription="Chat app logo" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="CS460 Chat" android:textSize="34sp" android:textStyle="bold" android:textColor="@color/black" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="28dp" android:text="Sign in to start messaging" android:textColor="@color/text_secondary" />
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/email" app:boxBackgroundMode="outline" app:boxStrokeColor="@color/primary">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/inputEmail" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textEmailAddress" android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:hint="@string/password" app:boxBackgroundMode="outline" app:endIconMode="password_toggle" app:boxStrokeColor="@color/primary">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/inputPassword" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/buttonSignIn" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="24dp" android:text="@string/sign_in" android:textColor="@color/white" app:backgroundTint="@color/primary" app:cornerRadius="16dp" />
+        <ProgressBar android:id="@+id/progressSignIn" android:layout_width="36dp" android:layout_height="36dp" android:layout_marginTop="14dp" android:visibility="gone" />
+        <TextView android:id="@+id/textCreateAccount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:padding="10dp" android:text="@string/dont_have_account" android:textColor="@color/primary" android:textStyle="bold" />
+    </LinearLayout>
+</ScrollView>
